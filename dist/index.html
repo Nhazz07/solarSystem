@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Solaris 3D — Interactive 3D solar system exploration, Keplerian orbital mechanics simulator, and astronomy learning platform."
+    />
+    <title>Solaris 3D — Interactive Solar System Explorer</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23050a18'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23fbbf24'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='10' fill='none' stroke='%2338bdf8' stroke-width='2' transform='rotate(-22 32 32)'/%3E%3Ccircle cx='52' cy='24' r='3.5' fill='%2338bdf8'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-CagyCaF9.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-KAsvfkoK.js">
+    <link rel="modulepreload" crossorigin href="./assets/gsap-DdEiTQuA.js">
+    <link rel="modulepreload" crossorigin href="./assets/lucide-CdGieZnv.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-9oDZUraU.css">
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- 3D Viewport -->
+      <main id="viewport-container" class="viewport-container" aria-label="Interactive 3D Solar System">
+        <canvas id="solaris-canvas" aria-label="3D Solar System Canvas"></canvas>
+        <div id="labels-layer" class="labels-layer" aria-hidden="true"></div>
+
+        <!-- Hover tooltip for 3D objects -->
+        <div id="canvas-tooltip" class="canvas-tooltip hidden" role="tooltip"></div>
+
+        <!-- Active 3D Demo Banner (shown when a lesson triggers a live 3D demonstration) -->
+        <div id="demo-banner" class="demo-banner hidden" role="status" aria-live="polite"></div>
+
+        <!-- Scale Disclaimer Pill -->
+        <button
+          id="scale-info-btn"
+          class="scale-pill"
+          type="button"
+          title="About visualization scaling vs. real astronomical proportions"
+          aria-label="Visualization scale information"
+        >
+          <span class="scale-dot"></span>
+          <span>Artistic Scale · Real Keplerian Orbits</span>
+        </button>
+
+        <!-- WebGL Fallback -->
+        <div id="webgl-fallback" class="webgl-fallback hidden" role="alert">
+          <div class="fallback-card">
+            <h2>WebGL Not Available</h2>
+            <p>
+              Solaris 3D requires WebGL hardware acceleration to render the interactive 3D solar system.
+              Please enable hardware acceleration in your browser settings or try a modern desktop or mobile browser.
+            </p>
+            <p class="fallback-note">
+              You can still explore the Astronomy Learning Center, Planet Comparison, and Astronomy Quiz from the navigation bar.
+            </p>
+          </div>
+        </div>
+      </main>
+
+      <!-- Top Header / Navigation Bar -->
+      <header id="top-bar" class="top-bar" role="banner"></header>
+
+      <!-- Left Navigation Sidebar (Bodies & Search) -->
+      <aside id="sidebar" class="sidebar" aria-label="Solar System Navigation"></aside>
+
+      <!-- Right Planet Details Inspector -->
+      <aside id="planet-details" class="planet-details hidden" aria-label="Celestial Body Inspector"></aside>
+
+      <!-- Bottom Simulation Controls Toolbar -->
+      <section id="sim-toolbar" class="sim-toolbar" aria-label="Planetary Motion Controls"></section>
+
+      <!-- Settings Popover -->
+      <div id="settings-popover" class="settings-popover hidden" role="dialog" aria-label="Simulation Settings"></div>
+
+      <!-- Modal Container (Learning Center, Comparison, Quiz, Scale Info, Shortcuts) -->
+      <div id="modal-backdrop" class="modal-backdrop hidden" role="presentation">
+        <div id="modal-container" class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
+      </div>
+
+      <!-- Loading Screen -->
+      <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+        <div class="loading-content">
+          <div class="loading-orbit-spinner" aria-hidden="true">
+            <div class="spinner-sun"></div>
+            <div class="spinner-ring"><span class="spinner-planet"></span></div>
+          </div>
+          <h1 class="loading-title">SOLARIS <span>3D</span></h1>
+          <p id="loading-status" class="loading-status">Initializing planetary ephemeris…</p>
+          <div class="loading-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="loading-bar-fill" class="loading-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

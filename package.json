@@ -1,0 +1,21 @@
+{
+  "name": "solaris-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive 3D solar system exploration and astronomy learning platform",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "generate-textures": "node scripts/generate-textures.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.12.7",
+    "lucide": "^0.475.0",
+    "three": "^0.173.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
